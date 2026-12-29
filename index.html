@@ -67,6 +67,24 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:520px){.book{width:92vw;height:80dvh}.page{padding:1.4rem 1.25rem}.top{top:.55rem;left:.6rem;right:.6rem}.nav{bottom:.55rem;gap:.3rem}.nav button{padding:.65rem .8rem}.letter{max-height:46dvh}.heart{font-size:3.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #gate.page{background:linear-gradient(145deg,#24101f,#5a2447 52%,#2c1227);border:5px double #d8b274;border-radius:6px 24px 24px 6px;box-shadow:inset 18px 0 0 #0003,inset 25px 0 0 #ffffff10,inset 0 0 0 14px #bd8b6220,0 32px 80px #000b;color:#fff5e8}#gate.page:before{inset:20px;border:1px solid #d8b27480}#gate h1,#gate p{color:#fff2df}#gate .k{color:#e8c792}.lock-icon{font-size:3.6rem;line-height:1;filter:drop-shadow(0 7px 14px #0006)}.cover-note{color:#f4dcc6!important}#gate .form{background:#fff9f1;color:var(--ink)}.book{transform-style:preserve-3d}.page{backface-visibility:hidden;transform-origin:left center}.page.on{z-index:3}.page.turning-next{visibility:visible;opacity:.95;z-index:5;transform:rotateY(-170deg)}.page.turning-prev{visibility:visible;opacity:.95;z-index:5;transform-origin:right center;transform:rotateY(170deg)}.page.turning-next:after,.page.turning-prev:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#49314055,#fff0 18%,#0003);pointer-events:none}.custom-answer{display:grid;gap:.5rem;margin-top:.35rem}.custom-answer textarea{min-height:80px;font-family:Arial,sans-serif;direction:ltr;border-radius:12px}.custom-answer button{width:100%;text-align:center!important}.custom-answer-status{min-height:1.2em;font-size:.82rem;color:var(--rose);margin:.15rem auto}
+/* Opening table of contents — shown before either chapter. */
+#contentsLanding{position:fixed;z-index:25;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 18% 15%,#54213e,transparent 35%),radial-gradient(ellipse at 85% 85%,#202747,transparent 34%),#100914;color:#fff0e8}
+#contentsLanding.hide{display:none}
+.contents-card{width:min(92vw,650px);padding:clamp(28px,6vw,58px);border:1px solid #d8b27488;border-radius:22px;background:linear-gradient(145deg,#24101feF,#32172deF);box-shadow:0 28px 90px #0008,inset 0 0 0 8px #d8b27412;text-align:center}
+.contents-ornament{font-size:2rem;color:#e8c98c;margin:12px}
+#contentsLanding h1{font:600 clamp(3.2rem,10vw,5.5rem)/.88 'Cormorant Garamond',serif;color:#fff2df;margin:14px 0}
+#contentsLanding h1 i{color:#e8c98c}
+.contents-intro{max-width:430px;margin:18px auto 28px;color:#e8d8d1;line-height:1.8}
+.contents-list{display:grid;gap:12px}
+.contents-choice{display:flex;align-items:center;gap:16px;width:100%;padding:17px 18px;border:1px solid #e8c98c66;border-radius:14px;background:#ffffff0d;color:#fff3e5;text-align:left;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.contents-choice:hover{background:#ffffff1c;border-color:#e8c98c;transform:translateY(-2px)}
+.contents-number{font:500 1.8rem 'Cormorant Garamond',serif;color:#e8c98c}
+.contents-copy{display:grid;gap:4px;flex:1}
+.contents-copy strong{font:600 1.55rem 'Cormorant Garamond',serif}
+.contents-copy small{color:#d8c8c8;font-size:.78rem;letter-spacing:.04em}
+.contents-arrow{font-size:1.35rem;color:#e8c98c}
+.contents-foot{margin:22px 0 0;color:#e8c98c;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:520px){.contents-card{padding:30px 22px}.contents-choice{padding:14px}.contents-copy strong{font-size:1.35rem}}
 /* TEMPORARY CHRISTMAS WRAP — remove this block and #seasonalChristmasLayer after the holidays.
    The original birthday book, pages, colors, music and interactions remain unchanged. */
 #seasonalChristmasLayer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
@@ -96,13 +114,30 @@ textarea{min-height:110px;resize:vertical}
 <!-- Birthday video song plays in the background after the cover is opened. -->
 <audio id="song" loop preload="none"><source src="A Birthday Video For My Girlfriend _ Long Distance Relationship(MP3_160K).mp3" type="audio/mpeg"></audio>
 <audio id="playlistAudio" preload="none"></audio>
-<section class="page on" id="gate" aria-label="Welcome">
+<section id="contentsLanding" aria-label="Table of contents">
+  <div class="contents-card">
+    <p class="k">A LITTLE BOOK OF MOMENTS</p>
+    <div class="contents-ornament">✦</div>
+    <h1>Table of<br><i>Contents.</i></h1>
+    <p class="contents-intro">Two chapters, two little worlds. Choose the story you'd like to open.</p>
+    <div class="contents-list">
+      <button type="button" id="openChapterOne" class="contents-choice">
+        <span class="contents-number">01</span><span class="contents-copy"><strong>Chapter One</strong><small>Birthday Memories</small></span><span class="contents-arrow">→</span>
+      </button>
+      <a class="contents-choice" href="chapter-two.html">
+        <span class="contents-number">02</span><span class="contents-copy"><strong>Chapter Two</strong><small>A New Beginning · 2027</small></span><span class="contents-arrow">→</span>
+      </a>
+    </div>
+    <p class="contents-foot">Choose a chapter to begin ♡</p>
+  </div>
+</section>
+<section class="page hide" id="gate" aria-label="Welcome">
   <div class="page-content cover-content"><div class="lock-icon" aria-hidden="true">🔒</div><p class="k">A BOOK MADE JUST FOR YOU</p><h1>For <i>Menna.</i></h1><p class="cover-note">A little universe of our memories is waiting behind this lock.</p>
     <form class="card form" id="passwordForm"><label for="passwordInput">Enter the code to unlock this book</label><input id="passwordInput" type="password" placeholder="dd/mm" inputmode="text" autocomplete="off" required><button class="primary" type="submit">Unlock the book ♡</button><p class="status" id="passwordError" role="status" aria-live="polite"></p></form>
   </div>
 </section>
 <main class="book hide" id="journey" aria-label="Birthday book">
-  <section class="page" id="chapter-directory"><div class="page-content"><p class="k">YOUR LITTLE BOOK</p><div class="heart" aria-hidden="true">✦</div><h2>Choose a<br><i>chapter.</i></h2><p>Every chapter holds a different little world. Choose where you'd like to begin.</p><div class="choices en"><button type="button" onclick="document.getElementById('nextButton').click()">♡ Chapter One <span style="display:block;font-size:.8rem;opacity:.7">Birthday memories</span></button><a class="action primary" href="chapter-two.html" style="display:block;text-align:center;text-decoration:none;padding:1rem">✦ Chapter Two <span style="display:block;font-size:.8rem">A New Beginning · 2027</span></a></div><p class="k">TURN THE PAGE OR OPEN A CHAPTER</p></div></section>
+
   <section class="page"><div class="page-content"><p class="k">CHAPTER ONE</p><div class="heart" aria-hidden="true">✦</div><h2>You changed the way<br>I see <i>everything.</i></h2><p class="typed" data-text="Before you, the ordinary was just ordinary. Then you arrived — and even the smallest moments began to feel worth keeping."></p></div></section>
   <section class="page"><div class="page-content"><p class="k">THE DREAM BENEATH THE DREAM</p><h2>The Dream Beneath<br><i>the Dream</i></h2><p class="q-en">Beyond success, admiration, and making everyone proud, what do you truly want?</p><div class="choices en"><button type="button">To feel at peace with the person I am.</button><button type="button">To feel free to choose my own direction.</button><button type="button">To build a life that feels meaningful to me.</button><button type="button">To stop feeling that I always have something to prove.</button><div class="custom-answer"><textarea class="custom-answer-text" placeholder="If your answer is different, write it here..." dir="ltr"></textarea><button class="custom-answer-submit" type="button">Send my answer ♡</button><p class="custom-answer-status" aria-live="polite"></p></div></div><p class="reply" aria-live="polite"></p></div></section>
   <section class="page"><div class="page-content"><p class="k">A QUIET TRUTH</p><div class="heart" aria-hidden="true">✧</div><h2>You make life feel<br>more like <i>home.</i></h2><p class="typed" data-text="Not because you make every day perfect. But because your presence makes the imperfect days softer, safer, and much more beautiful."></p></div></section>
@@ -171,6 +206,8 @@ textarea{min-height:110px;resize:vertical}
     nextButton.classList.toggle("hide", currentPage === pages.length - 1);
     if (currentPage === 4 && !document.getElementById("loveLetter").dataset.started) revealParagraph();
   }
+  const contentsLanding=document.getElementById("contentsLanding");
+  document.getElementById("openChapterOne").addEventListener("click",()=>{contentsLanding.classList.add("hide");gate.classList.remove("hide","on");gate.classList.add("on");passwordInput.focus();});
   form.addEventListener("submit", async event => {
     event.preventDefault(); passwordError.textContent = "";
     if (passwordInput.value.trim() !== PASSWORD) { passwordError.textContent = "Almost — try the date again. ♡"; passwordInput.select(); return; }
