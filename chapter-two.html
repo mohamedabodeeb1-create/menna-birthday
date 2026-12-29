@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172c">
+<meta name="description" content="A new beginning. A little wish for the year ahead.">
+<title>A New Beginning — Chapter Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7f1e8;--muted:#c5c6d2;--gold:#e8c98c;--blue:#10172c;--glass:#ffffff0d;--line:#ffffff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--blue);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 18% 15%,#34466b88,transparent 38%),radial-gradient(ellipse at 82% 55%,#49345e77,transparent 38%),linear-gradient(160deg,#111a31,#17172c 58%,#10172c)}
+.stars,.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s ease-in-out infinite alternate}.stars i:nth-child(3n){animation-delay:1.2s}.stars i:nth-child(4n){animation-delay:2s}
+.snow b{position:absolute;top:-10px;color:#fff9;font-size:10px;animation:snowfall linear infinite}.snow b:nth-child(1){left:8%;animation-duration:13s}.snow b:nth-child(2){left:21%;animation-duration:17s;animation-delay:3s}.snow b:nth-child(3){left:38%;animation-duration:15s;animation-delay:1s}.snow b:nth-child(4){left:57%;animation-duration:19s;animation-delay:5s}.snow b:nth-child(5){left:73%;animation-duration:14s;animation-delay:2s}.snow b:nth-child(6){left:91%;animation-duration:18s;animation-delay:4s}
+@keyframes twinkle{to{opacity:.18;transform:scale(.7)}}@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(220deg)}}
+header{width:min(1100px,90%);margin:auto;padding:28px 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+a{color:inherit}.back{border:1px solid var(--line);border-radius:99px;padding:10px 16px;text-decoration:none;letter-spacing:.05em;text-transform:none;transition:.25s}.back:hover{background:#ffffff18;border-color:#e8c98c88}
+main{width:min(900px,90%);margin:auto}.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:50px 0 90px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase}.moon{width:90px;height:90px;margin:0 auto 30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8df,#e8c98c 55%,#a78350);box-shadow:0 0 65px #e8c98c44,0 0 130px #e8c98c1c;position:relative}.moon:after{content:"";position:absolute;width:83px;height:83px;left:25px;top:-9px;border-radius:50%;background:#172039}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500}h1{font-size:clamp(4rem,11vw,8rem);line-height:.83;margin:22px 0;color:#fff7eb}h1 em,h2 em{color:var(--gold);font-weight:400}.subtitle{max-width:560px;margin:25px auto 0;color:var(--muted);font-weight:300;line-height:1.9;font-size:1.03rem}
+.scroll{display:inline-block;margin-top:45px;color:var(--gold);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}.scroll:after{content:" ↓";font-size:1rem}
+section.story{padding:70px 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff12,#ffffff06);backdrop-filter:blur(12px);border-radius:22px;padding:clamp(25px,5vw,45px);box-shadow:0 20px 70px #0002}.panel.full{grid-column:1/-1;text-align:center}.number{font-size:.68rem;letter-spacing:.22em;color:var(--gold)}h2{font-size:clamp(2.4rem,5vw,4rem);line-height:.95;margin:18px 0}.panel p{color:var(--muted);line-height:1.9;font-weight:300}.ornament{color:var(--gold);font-size:2rem;margin-bottom:8px}.promise{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,3.8vw,2.7rem);line-height:1.3;color:#fff4e4}
+.wish{max-width:620px;margin:20px auto 0;text-align:left}.wish label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:10px}.wish textarea{width:100%;min-height:125px;resize:vertical;border:1px solid #ffffff35;border-radius:14px;padding:15px;background:#0d1428aa;color:white;font:inherit;line-height:1.6}.wish textarea:focus{outline:2px solid var(--gold);outline-offset:2px}.wish button,.cta{border:1px solid var(--gold);border-radius:99px;padding:13px 22px;background:var(--gold);color:#182039;font-weight:600;text-decoration:none;display:inline-block;margin-top:15px;cursor:pointer}.wish button:hover,.cta:hover{filter:brightness(1.08)}.status{min-height:1.5em;color:var(--gold);font-size:.82rem}
+footer{text-align:center;padding:90px 0 65px}.footer-star{font-size:2rem;color:var(--gold)}footer h2{font-size:clamp(3rem,8vw,6rem);margin:18px 0}footer p{color:var(--muted);line-height:1.8}.footer-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.footer-links a{border:1px solid var(--line);border-radius:99px;padding:11px 17px;text-decoration:none;font-size:.85rem}.footer-links a:hover{border-color:var(--gold)}
+@media(max-width:680px){header{font-size:.6rem;letter-spacing:.12em}.hero{min-height:75vh;padding-top:30px}section.story{grid-template-columns:1fr;padding:45px 0}.panel.full{grid-column:auto}.moon{width:75px;height:75px}.moon:after{width:69px;height:69px;left:21px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div><div class="stars" aria-hidden="true" id="stars"></div><div class="snow" aria-hidden="true"><b>✧</b><b>·</b><b>✦</b><b>·</b><b>✧</b><b>·</b></div>
+<header><span>DECEMBER 2026 · A NEW YEAR AWAITS</span><a class="back" href="index.html">← Chapter One</a></header>
+<main>
+<section class="hero">
+<div><div class="moon" aria-hidden="true"></div><div class="eyebrow">CHAPTER TWO · 2027</div><h1>A New<br><em>Beginning.</em></h1><p class="subtitle">Some chapters are made of birthdays and candles. Others begin quietly — with winter skies, fresh pages, and a thousand little possibilities waiting to happen.</p><a class="scroll" href="#quiet">Turn the page</a></div>
+</section>
+<section class="story" id="quiet">
+<article class="panel"><div class="number">01 — THE QUIET BETWEEN YEARS</div><div class="ornament">✧</div><h2>A little pause<br>before <em>everything.</em></h2><p>There is something beautiful about the space between one year and the next. The world slows down, the lights feel warmer, and we get to look back with gratitude — then forward with hope.</p></article>
+<article class="panel"><div class="number">02 — A WINTER PROMISE</div><div class="ornament">❄</div><h2>Keep a little<br><em>wonder.</em></h2><p>May the cold days bring cozy moments, the uncertain days bring courage, and the ordinary days surprise you with something worth remembering. You do not need to have it all figured out.</p></article>
+<article class="panel full"><div class="number">03 — THE YEAR AHEAD</div><div class="ornament">✦</div><h2>2027 is a sky full<br>of <em>possibilities.</em></h2><p class="promise">May you find new places, meet beautiful moments, grow in ways that feel true to you, and never forget to enjoy the life happening along the way.</p></article>
+<article class="panel full"><div class="number">04 — A WISH FOR THE NEW YEAR</div><div class="ornament">☆</div><h2>Leave a wish<br>among the <em>stars.</em></h2><p>What is one thing you hope this new year brings you?</p><div class="wish"><label for="newWish">Your wish (just for this moment)</label><textarea id="newWish" placeholder="In 2027, I hope..."></textarea><button type="button" id="wishButton">Send my wish into the stars ✦</button><div class="status" id="wishStatus" aria-live="polite"></div></div></article>
+</section>
+<footer><div class="footer-star">✧</div><div class="eyebrow">A BRAND NEW CHAPTER</div><h2>Happy New<br><em>Year.</em></h2><p>May this be the beginning of something gentle, brave, and wonderfully yours.</p><div class="footer-links"><a href="index.html">Revisit Chapter One</a><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to the beginning ↑</a></div></footer>
+</main>
+<script>
+(function(){
+const holder=document.getElementById('stars');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.25+Math.random()*.65).toFixed(2);holder.appendChild(s);}
+document.getElementById('wishButton').addEventListener('click',function(){const value=document.getElementById('newWish').value.trim();const status=document.getElementById('wishStatus');if(!value){status.textContent='Write your wish first. ✧';return;}status.textContent='Your wish is now among the stars. Keep it close. ♡';});
+})();
+</script>
+</body>
+</html>
