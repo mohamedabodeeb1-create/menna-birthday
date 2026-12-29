@@ -66,10 +66,32 @@ textarea{min-height:110px;resize:vertical}
 .typed{min-height:1.5em}
 @media(max-width:520px){.book{width:92vw;height:80dvh}.page{padding:1.4rem 1.25rem}.top{top:.55rem;left:.6rem;right:.6rem}.nav{bottom:.55rem;gap:.3rem}.nav button{padding:.65rem .8rem}.letter{max-height:46dvh}.heart{font-size:3.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-#gate.page{background:linear-gradient(145deg,#24101f,#5a2447 52%,#2c1227);border:5px double #d8b274;border-radius:6px 24px 24px 6px;box-shadow:inset 18px 0 0 #0003,inset 25px 0 0 #ffffff10,inset 0 0 0 14px #bd8b6220,0 32px 80px #000b;color:#fff5e8}#gate.page:before{inset:20px;border:1px solid #d8b27480}#gate h1,#gate p{color:#fff2df}#gate .k{color:#e8c792}.lock-icon{font-size:3.6rem;line-height:1;filter:drop-shadow(0 7px 14px #0006)}.cover-note{color:#f4dcc6!important}#gate .form{background:#fff9f1;color:var(--ink)}.book{transform-style:preserve-3d}.page{backface-visibility:hidden;transform-origin:left center}.page.on{z-index:3}.page.turning-next{visibility:visible;opacity:.95;z-index:5;transform:rotateY(-170deg)}.page.turning-prev{visibility:visible;opacity:.95;z-index:5;transform-origin:right center;transform:rotateY(170deg)}.page.turning-next:after,.page.turning-prev:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#49314055,#fff0 18%,#0003);pointer-events:none}.custom-answer{display:grid;gap:.5rem;margin-top:.35rem}.custom-answer textarea{min-height:80px;font-family:Arial,sans-serif;direction:ltr;border-radius:12px}.custom-answer button{width:100%;text-align:center!important}.custom-answer-status{min-height:1.2em;font-size:.82rem;color:var(--rose);margin:.15rem auto}</style>
+#gate.page{background:linear-gradient(145deg,#24101f,#5a2447 52%,#2c1227);border:5px double #d8b274;border-radius:6px 24px 24px 6px;box-shadow:inset 18px 0 0 #0003,inset 25px 0 0 #ffffff10,inset 0 0 0 14px #bd8b6220,0 32px 80px #000b;color:#fff5e8}#gate.page:before{inset:20px;border:1px solid #d8b27480}#gate h1,#gate p{color:#fff2df}#gate .k{color:#e8c792}.lock-icon{font-size:3.6rem;line-height:1;filter:drop-shadow(0 7px 14px #0006)}.cover-note{color:#f4dcc6!important}#gate .form{background:#fff9f1;color:var(--ink)}.book{transform-style:preserve-3d}.page{backface-visibility:hidden;transform-origin:left center}.page.on{z-index:3}.page.turning-next{visibility:visible;opacity:.95;z-index:5;transform:rotateY(-170deg)}.page.turning-prev{visibility:visible;opacity:.95;z-index:5;transform-origin:right center;transform:rotateY(170deg)}.page.turning-next:after,.page.turning-prev:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#49314055,#fff0 18%,#0003);pointer-events:none}.custom-answer{display:grid;gap:.5rem;margin-top:.35rem}.custom-answer textarea{min-height:80px;font-family:Arial,sans-serif;direction:ltr;border-radius:12px}.custom-answer button{width:100%;text-align:center!important}.custom-answer-status{min-height:1.2em;font-size:.82rem;color:var(--rose);margin:.15rem auto}
+/* TEMPORARY CHRISTMAS WRAP — remove this block and #seasonalChristmasLayer after the holidays.
+   The original birthday book, pages, colors, music and interactions remain unchanged. */
+#seasonalChristmasLayer{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+#seasonalChristmasLayer .winter-flake{position:absolute;top:-24px;color:#fff8;font-size:12px;text-shadow:0 0 9px #fff;animation:seasonalSnow linear infinite}
+#seasonalChristmasLayer .winter-flake:nth-child(1){left:7%;animation-duration:17s}
+#seasonalChristmasLayer .winter-flake:nth-child(2){left:19%;animation-duration:21s;animation-delay:3s;font-size:9px}
+#seasonalChristmasLayer .winter-flake:nth-child(3){left:34%;animation-duration:18s;animation-delay:1s}
+#seasonalChristmasLayer .winter-flake:nth-child(4){left:51%;animation-duration:23s;animation-delay:5s;font-size:8px}
+#seasonalChristmasLayer .winter-flake:nth-child(5){left:68%;animation-duration:19s;animation-delay:2s}
+#seasonalChristmasLayer .winter-flake:nth-child(6){left:83%;animation-duration:22s;animation-delay:4s;font-size:10px}
+#seasonalChristmasLayer .winter-flake:nth-child(7){left:95%;animation-duration:20s;animation-delay:6s}
+@keyframes seasonalSnow{to{transform:translate3d(24px,110vh,0) rotate(240deg)}}
+#seasonalChristmasRibbon{position:fixed;z-index:18;top:4.15rem;left:50%;transform:translateX(-50%);max-width:calc(100vw - 2rem);padding:.48rem .9rem;border:1px solid #e8c98c88;border-radius:99px;background:linear-gradient(110deg,#173b32eF,#253e35eF);box-shadow:0 5px 22px #0005;color:#f8e6bf;font-size:.62rem;letter-spacing:.13em;text-align:center;text-transform:uppercase;white-space:nowrap}
+#seasonalChristmasRibbon:before{content:"✦  "}
+#seasonalChristmasRibbon:after{content:"  ✦"}
+#gate.page{box-shadow:inset 18px 0 0 #0003,inset 25px 0 0 #ffffff10,inset 0 0 0 14px #bd8b6220,0 32px 80px #000b,0 0 0 2px #c9a66a}
+@media(max-width:520px){#seasonalChristmasRibbon{top:3.6rem;font-size:.52rem;letter-spacing:.08em;padding:.42rem .65rem}}
+@media(prefers-reduced-motion:reduce){#seasonalChristmasLayer .winter-flake{animation:none;display:none}}
+
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
+<div id="seasonalChristmasLayer" aria-hidden="true"><span class="winter-flake">❄</span><span class="winter-flake">✧</span><span class="winter-flake">❄</span><span class="winter-flake">·</span><span class="winter-flake">❄</span><span class="winter-flake">✧</span><span class="winter-flake">❄</span></div>
+<div id="seasonalChristmasRibbon">A birthday memory, wrapped in Christmas magic</div>
 <div class="top hide" id="topBar"><span id="pageCount" aria-live="polite"></span><button id="musicButton" type="button" aria-label="Toggle music">♫ Music off</button></div>
 <!-- Birthday video song plays in the background after the cover is opened. -->
 <audio id="song" loop preload="none"><source src="A Birthday Video For My Girlfriend _ Long Distance Relationship(MP3_160K).mp3" type="audio/mpeg"></audio>
