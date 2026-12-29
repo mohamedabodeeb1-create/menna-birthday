@@ -197,6 +197,15 @@ textarea{min-height:110px;resize:vertical}
   document.getElementById("restartButton").addEventListener("click", () => { song.pause(); song.currentTime=0; playlistAudio.pause(); playlistAudio.currentTime=0; currentAudio=song; unlocked=true; gate.classList.remove("on"); journey.classList.remove("hide"); topBar.classList.remove("hide"); navigation.classList.remove("hide"); musicButton.textContent="♫ Music off"; document.getElementById("musicStatus").textContent=""; paragraphs.forEach((p,i)=>p.classList.toggle("hide",i>0)); letterIndex=0; delete document.getElementById("loveLetter").dataset.started; document.getElementById("lastThing").classList.remove("hide"); document.getElementById("lastMessage").textContent=""; document.getElementById("flowerMessage").textContent=""; document.getElementById("secretNote").classList.add("hide"); document.getElementById("hiddenStar").textContent="✦"; document.getElementById("hiddenStar").setAttribute("aria-label","Reveal a hidden note"); document.querySelectorAll("#songChoices button").forEach(button=>button.classList.remove("active")); showPage(0); });
   document.addEventListener("keydown", event => { if (!unlocked || event.target.matches("input,textarea,button")) return; if (event.key === "ArrowRight") showPage(currentPage+1); if (event.key === "ArrowLeft") showPage(currentPage-1); });
   journey.addEventListener("touchstart", event => { touchStartX=event.changedTouches[0].screenX; }, {passive:true}); journey.addEventListener("touchend", event => { const delta=event.changedTouches[0].screenX-touchStartX; if (Math.abs(delta)>65) showPage(currentPage+(delta<0?1:-1)); }, {passive:true});
+  document.querySelectorAll("#christmas-extras [data-winter-toggle]").forEach(button => button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.winterToggle);
+    if (!target) return;
+    if (target.classList.contains("open")) { target.classList.remove("open"); }
+    else {
+      if (button.classList.contains("tree-star")) document.querySelectorAll("#christmas-extras .winter-reveal").forEach(item => { if (item.id.startsWith("wish-")) item.classList.remove("open"); });
+      target.classList.add("open");
+    }
+  }));
 })();
 </script>
 </body>
